@@ -45,7 +45,7 @@ export function ProgramsCatalog() {
           <motion.article
             key={program.id}
             layout={!reduced}
-            initial={reduced ? false : { opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={reduced ? { duration: 0 } : { duration: 0.22, ease: EASE_OUT }}
             className="program-catalog-item"

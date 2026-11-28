@@ -1,9 +1,14 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { EASE_OUT } from './tokens';
 
+/**
+ * Fail-safe SplitText:
+ * - Mount headlines (hero / subpage hero) animate smoothly from a visible baseline without ever blocking at opacity: 0.
+ * - Scroll-section headlines are always readable immediately (opacity: 1 by default) with zero IntersectionObserver gating.
+ */
 export function SplitText({
   lines,
   accentLineIndex,
@@ -11,7 +16,6 @@ export function SplitText({
   className = '',
   trigger = 'view',
   baseDelay = 0,
-  overshootLineIndex,
 }: {
   lines: string[];
   accentLineIndex?: number;
@@ -22,18 +26,25 @@ export function SplitText({
   overshootLineIndex?: number;
 }) {
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLHeadingElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-  const active = trigger === 'mount' ? true : inView;
-
   const Tag = as;
 
   return (
-    <Tag ref={ref} className={`split-headline ${className}`}>
+    <Tag className={`split-headline ${className}`}>
       {lines.map((line, lineIdx) => {
-        const words = line.split(' ');
         const isAccent = accentLineIndex === lineIdx;
-        const hasOvershoot = overshootLineIndex === lineIdx;
+
+        if (trigger === 'view' || reduced) {
+          return (
+            <span
+              key={`${line}-${lineIdx}`}
+              className={`split-line ${isAccent ? 'is-accent' : ''}`}
+            >
+              {line}
+            </span>
+          );
+        }
+
+        const words = line.split(' ');
         return (
           <span
             key={`${line}-${lineIdx}`}
@@ -41,30 +52,18 @@ export function SplitText({
           >
             {words.map((word, wordIdx) => {
               const step = lineIdx * 2 + wordIdx;
-              const delay = baseDelay + Math.min(step, 9) * 0.045;
+              const delay = baseDelay + Math.min(step, 8) * 0.04;
               return (
                 <span key={`${word}-${wordIdx}`} className="split-word-mask">
                   <motion.span
                     className="split-word"
-                    initial={
-                      reduced
-                        ? false
-                        : { y: hasOvershoot ? '118%' : '108%', opacity: 0 }
-                    }
-                    animate={
-                      active || reduced
-                        ? { y: '0%', opacity: 1 }
-                        : { y: '108%', opacity: 0 }
-                    }
-                    transition={
-                      reduced
-                        ? { duration: 0 }
-                        : {
-                            duration: hasOvershoot ? 0.68 : 0.56,
-                            delay,
-                            ease: hasOvershoot ? [0.16, 1.08, 0.3, 1] : EASE_OUT,
-                          }
-                    }
+                    initial={{ y: '36%', opacity: 0.85 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.48,
+                      delay,
+                      ease: EASE_OUT,
+                    }}
                   >
                     {word}
                     {wordIdx < words.length - 1 ? '\u00A0' : ''}
@@ -80,8 +79,8 @@ export function SplitText({
 }
 
 /**
- * Giant typographic statement where lines enter from alternating directions
- * and a featured word transitions from outline to solid Signal Lime fill on scroll.
+ * Kinetic typographic statement: always visible (opacity: 1) by default,
+ * with scroll-linked outline-to-solid fill and moving background watermark.
  */
 export function KineticOutlineStatement({
   lines,
@@ -94,7 +93,6 @@ export function KineticOutlineStatement({
 }) {
   const reduced = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(containerRef, { once: true, amount: 0.25 });
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -102,7 +100,7 @@ export function KineticOutlineStatement({
   });
 
   const bgX = useTransform(scrollYProgress, [0, 1], ['4%', '-12%']);
-  const fillWidth = useTransform(scrollYProgress, [0.2, 0.55], ['0%', '100%']);
+  const fillWidth = useTransform(scrollYProgress, [0.15, 0.52], ['0%', '100%']);
 
   return (
     <div ref={containerRef} className="kinetic-statement-wrap">
@@ -115,20 +113,11 @@ export function KineticOutlineStatement({
       </motion.div>
 
       <h2 className="kinetic-headline">
-        {lines.map((line, idx) => {
+        {lines.map((line) => {
           const isOutlineLine = line.includes(outlineWord);
-          const xStart = idx % 2 === 0 ? -36 : 36;
 
           return (
-            <motion.span
-              key={line}
-              className="kinetic-line"
-              initial={reduced ? false : { opacity: 0, x: xStart }}
-              animate={inView || reduced ? { opacity: 1, x: 0 } : { opacity: 0, x: xStart }}
-              transition={
-                reduced ? { duration: 0 } : { duration: 0.65, delay: idx * 0.1, ease: EASE_OUT }
-              }
-            >
+            <span key={line} className="kinetic-line">
               {isOutlineLine ? (
                 <span className="outline-fill-word" data-text={line}>
                   <span className="outline-base">{line}</span>
@@ -143,7 +132,7 @@ export function KineticOutlineStatement({
               ) : (
                 line
               )}
-            </motion.span>
+            </span>
           );
         })}
       </h2>

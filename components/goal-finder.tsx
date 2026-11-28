@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { generateWhatsAppLink } from '@/lib/whatsapp';
 import { trackEvent } from '@/lib/analytics';
@@ -71,21 +71,19 @@ export function GoalFinder() {
         })}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active.id}
-          initial={reduced ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? undefined : { opacity: 0, y: -6 }}
-          transition={{ duration: reduced ? 0 : 0.2, ease: EASE_OUT }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '32px',
-            alignItems: 'center',
-            paddingTop: '12px',
-          }}
-        >
+      <motion.div
+        key={active.id}
+        initial={reduced ? false : { opacity: 0.85, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduced ? 0 : 0.18, ease: EASE_OUT }}
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '32px',
+          alignItems: 'center',
+          paddingTop: '12px',
+        }}
+      >
           <div>
             <h3
               style={{
@@ -134,8 +132,7 @@ export function GoalFinder() {
               <ArrowUpRight size={16} />
             </a>
           </div>
-        </motion.div>
-      </AnimatePresence>
+      </motion.div>
     </div>
   );
 }

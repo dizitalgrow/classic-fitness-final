@@ -28,23 +28,18 @@ export function LocationVectorMap() {
           stroke="#B8F34A"
           strokeWidth="3"
           fill="none"
-          initial={reduced ? false : { pathLength: 0 }}
+          initial={reduced ? false : { pathLength: 0.2 }}
           whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: reduced ? 0 : 0.9, ease: EASE_OUT }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: reduced ? 0 : 0.7, ease: EASE_OUT }}
         />
 
         {/* Origin & Target Nodes */}
         <circle cx="40" cy="230" r="5" fill="#A6ADA3" />
-        <motion.g
-          initial={reduced ? false : { y: -24, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: reduced ? 0 : 0.55, delay: 0.35, ease: EASE_OUT }}
-        >
+        <g>
           <circle cx="270" cy="95" r="18" fill="rgba(200,242,74,0.18)" stroke="#B8F34A" strokeWidth="2" />
           <circle cx="270" cy="95" r="6" fill="#B8F34A" />
-        </motion.g>
+        </g>
 
         <text x="24" y="34" fill="#A6ADA3" fontSize="10" fontWeight="700" letterSpacing="2">
           HSR LAYOUT · BENGALURU VECTOR

@@ -36,9 +36,9 @@ export function ScheduleSection() {
             strokeWidth="2.5"
             strokeLinecap="square"
             strokeDasharray="239"
-            initial={reduced ? false : { strokeDashoffset: 239 }}
+            initial={reduced ? false : { strokeDashoffset: 140 }}
             whileInView={{ strokeDashoffset: 60 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={reduced ? { duration: 0 } : { duration: 0.9, ease: EASE_OUT }}
           />
           <line x1="44" y1="44" x2="44" y2="20" stroke="#FFFFFF" strokeWidth="2.5" />

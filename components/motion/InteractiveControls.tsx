@@ -53,12 +53,13 @@ export function MagneticButton({
   );
 }
 
+/**
+ * Fail-safe StaggerReveal: content is ALWAYS visible (opacity: 1) by default.
+ * Never hides content behind IntersectionObserver.
+ */
 export function StaggerReveal({
   children,
   className = '',
-  delay = 0,
-  y = 18,
-  x = 0,
 }: {
   children: ReactNode;
   className?: string;
@@ -66,57 +67,20 @@ export function StaggerReveal({
   y?: number;
   x?: number;
 }) {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.18 });
-
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={reduced ? false : { opacity: 0, y, x }}
-      animate={inView || reduced ? { opacity: 1, y: 0, x: 0 } : { opacity: 0, y, x }}
-      transition={reduced ? { duration: 0 } : { duration: 0.52, delay, ease: EASE_OUT }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function DrawLine({
   className = '',
-  delay = 0,
   direction = 'horizontal',
 }: {
   className?: string;
   delay?: number;
   direction?: 'horizontal' | 'vertical';
 }) {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
-
   return (
-    <motion.div
-      ref={ref}
+    <div
       className={`draw-line ${direction === 'vertical' ? 'is-vertical' : ''} ${className}`}
-      initial={
-        reduced
-          ? false
-          : direction === 'vertical'
-            ? { scaleY: 0 }
-            : { scaleX: 0 }
-      }
-      animate={
-        inView || reduced
-          ? direction === 'vertical'
-            ? { scaleY: 1 }
-            : { scaleX: 1 }
-          : direction === 'vertical'
-            ? { scaleY: 0 }
-            : { scaleX: 0 }
-      }
-      transition={reduced ? { duration: 0 } : { duration: 0.65, delay, ease: EASE_OUT }}
       aria-hidden="true"
     />
   );
@@ -137,7 +101,7 @@ export function AnimatedCounter({
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 'some' });
   const [display, setDisplay] = useState(
     decimals > 0 ? to.toFixed(decimals) : to.toLocaleString('en-IN')
   );
@@ -145,7 +109,7 @@ export function AnimatedCounter({
   useEffect(() => {
     if (!inView || reduced) return;
     const controls = animate(0, to, {
-      duration: 0.9,
+      duration: 0.65,
       ease: EASE_OUT,
       onUpdate: (latest) => {
         if (decimals > 0) {

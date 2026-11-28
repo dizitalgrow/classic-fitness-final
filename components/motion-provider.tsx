@@ -1,16 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { usePathname } from 'next/navigation';
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from 'framer-motion';
-import { EASE_IN_OUT } from '@/components/motion/tokens';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -19,23 +10,10 @@ function ScrollProgress() {
 }
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const reduced = useReducedMotion();
-
   return (
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
-      <AnimatePresence initial={false} mode="wait">
-        <motion.div
-          key={pathname}
-          initial={reduced ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduced ? undefined : { opacity: 0 }}
-          transition={{ duration: reduced ? 0 : 0.14, ease: EASE_IN_OUT }}
-        >
-          {children}
-        </motion.div>
-      </AnimatePresence>
+      {children}
     </MotionConfig>
   );
 }

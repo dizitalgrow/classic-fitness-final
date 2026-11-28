@@ -21,13 +21,13 @@ export function ReviewSlider() {
           {[0, 1, 2, 3, 4].map((s) => (
             <motion.span
               key={s}
-              initial={reduced ? false : { opacity: 0, scale: 0.6 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
+              initial={reduced ? false : { scale: 0.8 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={
                 reduced
                   ? { duration: 0 }
-                  : { duration: 0.28, delay: s * 0.06, ease: EASE_OUT }
+                  : { duration: 0.24, delay: s * 0.04, ease: EASE_OUT }
               }
             >
               <Star size={18} fill="currentColor" />

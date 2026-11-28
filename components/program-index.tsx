@@ -97,17 +97,14 @@ export function ProgramIndex() {
 
         <div className="program-spotlight" role="tabpanel" aria-live="polite">
           <div style={{ padding: '22px 22px 0' }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={reduced ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduced ? undefined : { opacity: 0, y: -8 }}
-                transition={{ duration: reduced ? 0 : 0.22, ease: EASE_OUT }}
-              >
-                <ProgramVisualEngine programId={active.id} />
-              </motion.div>
-            </AnimatePresence>
+            <motion.div
+              key={active.id}
+              initial={reduced ? false : { opacity: 0.85, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduced ? 0 : 0.18, ease: EASE_OUT }}
+            >
+              <ProgramVisualEngine programId={active.id} />
+            </motion.div>
           </div>
 
           <div className="program-spotlight-body">

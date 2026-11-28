@@ -38,12 +38,7 @@ export function HomeHero() {
       </svg>
 
       {/* Top Meta */}
-      <motion.div
-        className="hero-top-meta"
-        initial={reduced ? false : { opacity: 0, letterSpacing: '0.24em' }}
-        animate={{ opacity: 1, letterSpacing: '0.14em' }}
-        transition={reduced ? { duration: 0 } : { duration: 0.48, delay: 0.04, ease: EASE_OUT }}
-      >
+      <div className="hero-top-meta">
         <span className="hero-location-pill">
           <MapPin size={14} />
           <span>CLASSIC FITNESS · HSR LAYOUT, BENGALURU</span>
@@ -54,14 +49,14 @@ export function HomeHero() {
             {BUSINESS.rating} / 5 — {BUSINESS.reviews} Google Reviews
           </span>
         </span>
-      </motion.div>
+      </div>
 
       {/* Signal Lime Rule */}
       <motion.div
         className="hero-lime-rule"
         initial={reduced ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={reduced ? { duration: 0 } : { duration: 0.6, delay: 0.08, ease: EASE_OUT }}
+        transition={reduced ? { duration: 0 } : { duration: 0.55, delay: 0.05, ease: EASE_OUT }}
         aria-hidden="true"
       />
 
@@ -75,24 +70,14 @@ export function HomeHero() {
             overshootLineIndex={1}
             className="hero-headline"
             trigger="mount"
-            baseDelay={0.14}
+            baseDelay={0.08}
           />
 
-          <motion.p
-            className="hero-subcopy"
-            initial={reduced ? false : { opacity: 0, x: -16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.48, delay: 0.36, ease: EASE_OUT }}
-          >
+          <p className="hero-subcopy">
             Stronger bodies. Stronger minds. A stronger you.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="hero-actions"
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.48, delay: 0.44, ease: EASE_OUT }}
-          >
+          <div className="hero-actions">
             <MagneticButton>
               <a
                 className="btn btn-accent"
@@ -112,25 +97,16 @@ export function HomeHero() {
                 <ArrowRight size={16} />
               </Link>
             </MagneticButton>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.6, delay: 0.25, ease: EASE_OUT }}
-        >
+        <div>
           <AnimatedBarbell />
-        </motion.div>
+        </div>
       </div>
 
       {/* Bottom Schedule Strip */}
-      <motion.div
-        className="hero-bottom-bar"
-        initial={reduced ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={reduced ? { duration: 0 } : { duration: 0.5, delay: 0.55, ease: EASE_OUT }}
-      >
+      <div className="hero-bottom-bar">
         <div className="hero-meta-strip tabular">
           <span>
             <strong>Weekdays</strong> 5:45 AM – 10:30 AM · 5:00 PM – 10:00 PM
@@ -146,7 +122,7 @@ export function HomeHero() {
             <ArrowDown size={14} />
           </span>
         </a>
-      </motion.div>
+      </div>
     </section>
   );
 }
