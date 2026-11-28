@@ -64,13 +64,14 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
   background: var(--surface-dark);
   color: var(--ink-light);
   font-family: var(--body);
   font-size: 15px;
   line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
 }
 
 p {
@@ -149,6 +150,8 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
 }
 
 .site-header.is-scrolled {
@@ -158,20 +161,22 @@ textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   line-height: 1;
+  min-width: 0;
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: clamp(32px, 8vw, 38px);
+  height: clamp(32px, 8vw, 38px);
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--display);
   font-weight: 800;
-  font-size: 18px;
+  font-size: clamp(15px, 4vw, 18px);
   letter-spacing: -0.04em;
   border-radius: 2px;
 }
@@ -180,15 +185,17 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--display);
-  font-size: 18px;
+  font-size: clamp(14px, 3.8vw, 18px);
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: inherit;
+  white-space: nowrap;
 }
 
 .brand-name span {
@@ -200,11 +207,12 @@ textarea {
 }
 
 .brand-sub {
-  font-size: 9px;
+  font-size: clamp(8px, 2vw, 9px);
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--steel);
+  white-space: nowrap;
 }
 
 .desktop-nav {
@@ -260,8 +268,9 @@ textarea {
 
 .menu-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   background: var(--surface-dark-elevated);
@@ -272,35 +281,69 @@ textarea {
 
 .mobile-drawer {
   position: fixed;
-  inset: 76px 0 0 0;
-  z-index: 44;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 60;
   background: var(--surface-dark);
   color: var(--ink-light);
-  padding: 28px 6vw 100px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.mobile-drawer-header {
+  height: 80px;
+  flex-shrink: 0;
+  padding: 0 clamp(20px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.mobile-drawer-body {
+  flex: 1;
+  padding: 20px clamp(20px, 5vw, 32px) calc(28px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
-  border-top: 1px solid var(--line-dark);
+  gap: 24px;
 }
 
 .mobile-nav-list {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .mobile-nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 0;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line-dark);
   font-family: var(--display);
-  font-size: 32px;
+  font-size: clamp(20px, 5.4vw, 28px);
   font-weight: 800;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--ink-light);
+}
+
+.mobile-nav-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.mobile-nav-arrow {
+  flex-shrink: 0;
 }
 
 .mobile-nav-link.is-active {
@@ -311,7 +354,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 24px;
+  width: 100%;
+  margin-top: auto;
 }
 
 /* Buttons */
@@ -562,7 +606,7 @@ textarea {
 }
 
 .hero-headline {
-  font-size: clamp(32px, 5.8vw, 84px);
+  font-size: clamp(24px, 5.6vw, 84px);
   line-height: var(--lh-hero);
   letter-spacing: -0.025em;
   margin-bottom: 28px;
@@ -640,7 +684,7 @@ textarea {
 
 /* Headings */
 .section-headline {
-  font-size: clamp(32px, 4.4vw, 60px);
+  font-size: clamp(24px, 4.4vw, 60px);
   line-height: var(--lh-display);
   margin-bottom: 18px;
 }
@@ -1177,7 +1221,7 @@ textarea {
 }
 
 .subpage-hero-title {
-  font-size: clamp(28px, 5.4vw, 76px);
+  font-size: clamp(22px, 5.2vw, 76px);
   line-height: var(--lh-hero);
   margin-bottom: 24px;
 }
