@@ -74,6 +74,10 @@ body {
   overflow-x: hidden;
 }
 
+body {
+  padding-top: 80px;
+}
+
 p {
   line-height: var(--lh-body);
 }
@@ -129,8 +133,11 @@ textarea {
 
 /* Header & Navigation */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 45;
   height: 80px;
   padding: 0 clamp(20px, 4vw, 64px);
